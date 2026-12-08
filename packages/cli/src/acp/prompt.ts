@@ -55,11 +55,9 @@ function referenceUnreadableFile(part: PromptPart) {
 }
 
 function detectSlashCommand(text: string) {
-  const value = text.trim()
-  if (!value.startsWith("/")) return undefined
-  const [name, ...rest] = value.slice(1).split(/\s+/)
-  if (!name) return undefined
-  return { name, args: rest.join(" ").trim() }
+  const match = /^\/(\S+)\s*(.*)$/s.exec(text.trim())
+  if (!match) return undefined
+  return { name: match[1], args: match[2] }
 }
 
 export * as ACPPrompt from "./prompt"

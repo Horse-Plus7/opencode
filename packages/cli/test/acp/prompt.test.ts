@@ -258,12 +258,13 @@ describe("acp prompt turns over the wire", () => {
     await acp.initialize()
     const session = await acp.newSession()
 
-    const command = await acp.prompt(session.sessionId, "/review now")
+    const args = 'def greet():\n    return "hello  world"'
+    const command = await acp.prompt(session.sessionId, `/review ${args}`)
     const compact = await acp.prompt(session.sessionId, "/compact")
 
     expect([command.stopReason, compact.stopReason]).toEqual(["end_turn", "end_turn"])
     expect(acp.server.submissions).toEqual([
-      { kind: "command", sessionID: session.sessionId, name: "review", text: "now", files: [], delivery: "steer" },
+      { kind: "command", sessionID: session.sessionId, name: "review", text: args, files: [], delivery: "steer" },
       { kind: "compact", sessionID: session.sessionId, id: expect.stringMatching(/^msg_/) },
     ])
     expect(
