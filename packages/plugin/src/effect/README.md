@@ -106,13 +106,14 @@ yield *
 
 Hooks run sequentially in registration order. Later hooks observe mutations made by earlier hooks.
 
-Session context is mutable immediately before provider dispatch:
+Session context is mutable immediately before provider dispatch. The tool list can vary by request, and an earlier
+hook may have removed a tool. Check that it exists before editing its description.
 
 ```ts
 yield *
   ctx.session.hook("context", (event) =>
     Effect.sync(() => {
-      event.tools.read.description = "Read a file using narrow line ranges."
+      if (event.tools.read) event.tools.read.description = "Read a file using narrow line ranges."
       delete event.tools.write
     }),
   )
